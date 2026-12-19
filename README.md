@@ -4,8 +4,8 @@ Supplementary materials for ProG-RRT* and ProG-RRT*-Lazy: robot demonstrations, 
 
 **Yuan Huang · Rongwei Chen**
 
-- [Project page and videos](https://fishsafe1896.github.io/ProG-RRT/): 12 main demonstrations and scene-specific comparisons.
-- [Video files](docs/videos/): 12 main demonstrations and two additional short edits, provided as duration-preserving playback copies.
+- [Project page and videos](https://fishsafe1896.github.io/ProG-RRT/): five robot demonstrations per scene.
+- [Video files](docs/videos/): 10 main demonstrations and one additional short edit.
 - [Planning measurements](data/planning_comparison.csv): full-precision values for all 12 runs.
 - [Data definitions and reproduction](DATA_GUIDE.md).
 
@@ -13,7 +13,7 @@ Supplementary materials for ProG-RRT* and ProG-RRT*-Lazy: robot demonstrations, 
 
 The Progressive Guidance Network (ProGNet) predicts guidance probabilities and five start-to-goal stages from free-space point clouds. ProG-RRT* adapts stage sampling to tree progress before the first solution, then combines cached guidance with informed sampling. ProG-RRT*-Lazy adds stage anchors and deferred graph-edge validation. Both variants use one ProGNet forward pass per planning query; geometric collision checking determines path feasibility.
 
-Method names follow the manuscript: RRT*, N-RRT*, NIRRT*, IPN-RRT*, ProG-RRT*, and ProG-RRT*-Lazy.
+The videos cover RRT*, NIRRT*, IPN-RRT*, ProG-RRT*, and ProG-RRT*-Lazy. The tables also include N-RRT*.
 
 ## Planning results for the robot demonstrations
 

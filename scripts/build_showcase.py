@@ -108,11 +108,12 @@ def table(rows, markdown=False):
     return "".join(parts) + "</tbody></table></div>"
 
 
-def video_cards(scene, rows, videos):
+def video_cards(scene, videos):
     cards = []
-    for row in rows:
-        clip = next(v for v in videos if v["scene_number"] == scene and v["method"] == row["method"] and v["primary"])
-        cards.append(f'''<article class="video-card"><h4>{html.escape(row['method'])}</h4>
+    for clip in videos:
+        if clip["scene_number"] != scene or not clip["primary"]:
+            continue
+        cards.append(f'''<article class="video-card"><h4>{html.escape(clip['method'])}</h4>
 <video controls playsinline preload="none" poster="{clip['poster_file']}"><source src="{clip['preview_file']}" type="video/mp4">Your browser does not support HTML video.</video>
 </article>''')
     return "".join(cards)
@@ -153,7 +154,7 @@ def main():
         group = [r for r in rows if r["scene"] == f"Scene {scene}"]
         assert len(group) == 6 and [r["method"] for r in group] == METHODS
         plot_scene(scene, group, args.audit_dir)
-        page = page.replace(f"@@TABLE{scene}@@", table(group)).replace(f"@@VIDEOS{scene}@@", video_cards(scene, group, videos))
+        page = page.replace(f"@@TABLE{scene}@@", table(group)).replace(f"@@VIDEOS{scene}@@", video_cards(scene, videos))
         readme = readme.replace(f"@@TABLE{scene}@@", table(group, markdown=True))
     (ROOT / "docs/index.html").write_text(page, encoding="utf-8")
     (ROOT / "README.md").write_text(readme, encoding="utf-8")
@@ -163,7 +164,7 @@ def main():
             if path.is_file():
                 files.append(dict(file=path.relative_to(ROOT).as_posix(), sha256=sha(path), bytes=path.stat().st_size))
     save_json(ROOT / "checksums.json", files)
-    print("Rebuilt English supplement: 12 planning records, 11 trajectory logs, 12 main clips, and 2 additional edits.")
+    print("Rebuilt English supplement: 12 planning records, 11 trajectory logs, 10 main clips, and 1 additional edit.")
 
 
 if __name__ == "__main__":

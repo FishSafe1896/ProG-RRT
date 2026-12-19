@@ -15,7 +15,7 @@
 <h1>Progressive Point-Cloud Guidance with Lazy Validation for Sampling-Based Path Planning</h1>
 <p class="authors">Yuan Huang · Rongwei Chen</p>
 <p class="intro">Physical robot experiments with six planners in two indoor environments. All planned paths are followed by the same mobile robot and tracking controller.</p>
-<p class="note">Each table row reports one planning run. Planning time excludes model loading and robot execution. Videos show the corresponding robot trials.</p>
+<p class="note">Each table row reports one planning run. Planning time excludes model loading and robot execution. Videos show the five planners reported in the manuscript.</p>
 <nav aria-label="Scenes"><a href="#scene1">Scene 1</a><a href="#scene2">Scene 2</a></nav>
 </header>
 <main>
@@ -24,8 +24,6 @@
 <div class="table-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Path length (m) ↓</th><th scope="col">Planning time (s) ↓</th><th scope="col">Iterations ↓</th></tr></thead><tbody><tr><th scope="row">RRT*</th><td>2.8503</td><td>2.9719</td><td>2244</td></tr><tr><th scope="row">N-RRT*</th><td>2.8429</td><td>5.1966</td><td>3049</td></tr><tr><th scope="row">NIRRT*</th><td>2.8512</td><td>4.4772</td><td>762</td></tr><tr><th scope="row">IPN-RRT*</th><td>2.8401</td><td>2.1941</td><td>915</td></tr><tr><th scope="row">ProG-RRT*</th><td>2.8553</td><td>1.8637</td><td>484</td></tr><tr><th scope="row">ProG-RRT*-Lazy</th><td><strong>2.7921</strong></td><td><strong>1.6289</strong></td><td><strong>19</strong></td></tr></tbody></table></div>
 <div class="video-grid"><article class="video-card"><h4>RRT*</h4>
 <video controls playsinline preload="none" poster="images/scene1-rrt-star-poster.jpg"><source src="videos/scene1-rrt-star.mp4" type="video/mp4">Your browser does not support HTML video.</video>
-</article><article class="video-card"><h4>N-RRT*</h4>
-<video controls playsinline preload="none" poster="images/scene1-n-rrt-star-poster.jpg"><source src="videos/scene1-n-rrt-star.mp4" type="video/mp4">Your browser does not support HTML video.</video>
 </article><article class="video-card"><h4>NIRRT*</h4>
 <video controls playsinline preload="none" poster="images/scene1-nirrt-star-poster.jpg"><source src="videos/scene1-nirrt-star.mp4" type="video/mp4">Your browser does not support HTML video.</video>
 </article><article class="video-card"><h4>IPN-RRT*</h4>
@@ -44,8 +42,6 @@
 <div class="table-scroll"><table><thead><tr><th scope="col">Method</th><th scope="col">Path length (m) ↓</th><th scope="col">Planning time (s) ↓</th><th scope="col">Iterations ↓</th></tr></thead><tbody><tr><th scope="row">RRT*</th><td>3.3437</td><td>6.7726</td><td>3860</td></tr><tr><th scope="row">N-RRT*</th><td>3.3468</td><td>15.0233</td><td>7016</td></tr><tr><th scope="row">NIRRT*</th><td>3.3381</td><td>4.1399</td><td><strong>523</strong></td></tr><tr><th scope="row">IPN-RRT*</th><td>3.3738</td><td>16.4884</td><td>5247</td></tr><tr><th scope="row">ProG-RRT*</th><td>3.3476</td><td>7.2445</td><td>2564</td></tr><tr><th scope="row">ProG-RRT*-Lazy</th><td><strong>3.2934</strong></td><td><strong>2.1025</strong></td><td>3075</td></tr></tbody></table></div>
 <div class="video-grid"><article class="video-card"><h4>RRT*</h4>
 <video controls playsinline preload="none" poster="images/scene2-rrt-star-poster.jpg"><source src="videos/scene2-rrt-star.mp4" type="video/mp4">Your browser does not support HTML video.</video>
-</article><article class="video-card"><h4>N-RRT*</h4>
-<video controls playsinline preload="none" poster="images/scene2-n-rrt-star-poster.jpg"><source src="videos/scene2-n-rrt-star.mp4" type="video/mp4">Your browser does not support HTML video.</video>
 </article><article class="video-card"><h4>NIRRT*</h4>
 <video controls playsinline preload="none" poster="images/scene2-nirrt-star-poster.jpg"><source src="videos/scene2-nirrt-star.mp4" type="video/mp4">Your browser does not support HTML video.</video>
 </article><article class="video-card"><h4>IPN-RRT*</h4>

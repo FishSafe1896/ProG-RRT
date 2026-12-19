@@ -2,7 +2,7 @@
 
 ## Scope
 
-The supplement contains two physical environments and six planners, with one supplied deployment planning record per scene–method pair: 12 planning records, 12 main video clips, two additional short edits, and 11 available robot localization logs.
+The supplement contains 12 planning records and 11 robot localization logs for six planners in two environments. Videos cover the five planners reported in the manuscript.
 
 Display names follow the manuscript:
 
@@ -56,9 +56,9 @@ The data provider confirmed the same source numbering for both scenes:
 | 5 | ProG-RRT*-Lazy |
 | 6 | N-RRT* |
 
-The longest supplied file in each directory is the main clip. Scene 1 also has shorter versions for ProG-RRT*-Lazy and N-RRT*; these remain separate supplementary edits. Videos are the provided edited materials, not evidence that playback duration equals complete navigation time.
+Slots 1–5 have a main clip for each scene. Scene 1 also includes a shorter edit for ProG-RRT*-Lazy. Slot 6 is retained in the measurements only. Video duration does not represent complete navigation time.
 
-Web copies use 1,280-pixel width, 30 fps, and H.264 encoding without further temporal cropping or speed changes. All 14 supplied video variants are available as playback copies, including the two additional short edits. `data/video_manifest.json` distinguishes source and playback byte counts, durations, SHA-256 hashes, and source-file availability. The original high-bitrate files remain in the local research archive; only the two explicitly linked source files are additionally published as release attachments. No unavailable source-file download link is presented as a completed upload.
+The 11 playback copies use 1,280-pixel width, 30 fps, and H.264 encoding without further temporal cropping or speed changes. `data/video_manifest.json` lists source and playback byte counts, durations, SHA-256 hashes, and source-file availability. The original high-bitrate files remain in the local research archive; two source files are also published as release attachments.
 
 ## Log availability and interpretation
 

@@ -19,7 +19,13 @@ for row in rows:
     assert present == bool(row["robot_record_present"])
 assert sum(bool(r["robot_record_present"]) for r in rows) == 11
 videos = json.loads((ROOT / "data/video_manifest.json").read_text(encoding="utf-8"))
-assert len(videos) == 14 and sum(v["primary"] for v in videos) == 12
+assert len(videos) == 11 and sum(v["primary"] for v in videos) == 10
+assert {(v["scene_number"], v["method"]) for v in videos if v["primary"]} == {
+    (int(r["scene"][-1]), r["method"]) for r in rows if r["method"] != "N-RRT*"
+}
+assert {v["preview_file"] for v in videos} == {
+    f"videos/{p.name}" for p in (ROOT / "docs/videos").glob("*.mp4")
+}
 for video in videos:
     assert abs(video["duration_s"] - video["preview_duration_s"]) <= .08
     assert (ROOT / "docs" / video["preview_file"]).is_file()
@@ -29,4 +35,4 @@ for item in checksums:
     with path.open("rb") as stream:
         assert hashlib.file_digest(stream, "sha256").hexdigest() == item["sha256"], item["file"]
     assert path.stat().st_size == item["bytes"]
-print("Verification passed: 12 planning records, 11 localization logs, 12 main clips and 2 additional edits; all checksums match.")
+print("Verification passed: 12 planning records, 11 localization logs, 10 main clips and 1 additional edit; all checksums match.")

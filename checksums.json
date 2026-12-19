@@ -206,8 +206,8 @@
   },
   {
     "file": "data/video_manifest.json",
-    "sha256": "d596d8f3e4524fdf62a7399e2716966ea749c177b29dbf4f868dc2a1fbe3da56",
-    "bytes": 10476
+    "sha256": "5617e7be44b51b1e8b27bec7d0961e03dcd60a2d264b1d886206a089293869f3",
+    "bytes": 8319
   },
   {
     "file": "docs/.nojekyll",
@@ -233,11 +233,6 @@
     "file": "docs/images/scene1-iterations.svg",
     "sha256": "175023b311a1c46f0261779760bd3693920fb2d1a42a4088fe88eb5c3c951eb6",
     "bytes": 9136
-  },
-  {
-    "file": "docs/images/scene1-n-rrt-star-poster.jpg",
-    "sha256": "89d89c93fe7cfd6b92c8411207e962c22236ea3ebd1e4ab09049da3dd9640c6a",
-    "bytes": 55922
   },
   {
     "file": "docs/images/scene1-nirrt-star-poster.jpg",
@@ -325,11 +320,6 @@
     "bytes": 9554
   },
   {
-    "file": "docs/images/scene2-n-rrt-star-poster.jpg",
-    "sha256": "9e591cb809afbeb11d145d2edfa17c0ce46dc44b252428ae496e435de243129b",
-    "bytes": 59287
-  },
-  {
     "file": "docs/images/scene2-nirrt-star-poster.jpg",
     "sha256": "30af76bfde0f68d9b3ee699c46371884183a7d80c1b76e5b1e8a0bf79f91c104",
     "bytes": 61270
@@ -396,23 +386,13 @@
   },
   {
     "file": "docs/index.html",
-    "sha256": "8b150a0be2b6832c3aa95ff93c56a243c439111dbf23de3ca574eb5251916adb",
-    "bytes": 8730
+    "sha256": "45a59bfe38820b9aa2d6d70dccdb3b68d436994b4fdcbe38edba458f1821db47",
+    "bytes": 8236
   },
   {
     "file": "docs/videos/scene1-ipn-rrt-star.mp4",
     "sha256": "5155b8ae0941fef295f845bcb7bc38b0a09a9687987f14612d4b56b1a68d2d0b",
     "bytes": 370468
-  },
-  {
-    "file": "docs/videos/scene1-n-rrt-star-additional-edit1.mp4",
-    "sha256": "033c2cd1a34c52310dcfba7232c8c2ce009d1605c8b5e1a5133e3132df7d24ce",
-    "bytes": 424800
-  },
-  {
-    "file": "docs/videos/scene1-n-rrt-star.mp4",
-    "sha256": "d30da8917cc2ae2ed590ea750fb921541546fad619e267f9ba537702439e51d2",
-    "bytes": 1449820
   },
   {
     "file": "docs/videos/scene1-nirrt-star.mp4",
@@ -443,11 +423,6 @@
     "file": "docs/videos/scene2-ipn-rrt-star.mp4",
     "sha256": "55b58c0c0f37c2aba0639ec466eb454f4fdddce6b68510671dafcb1f93363979",
     "bytes": 387718
-  },
-  {
-    "file": "docs/videos/scene2-n-rrt-star.mp4",
-    "sha256": "547c03734e975e83ef6797106f1e5f3191dbdc74def7fa215860142539175133",
-    "bytes": 395999
   },
   {
     "file": "docs/videos/scene2-nirrt-star.mp4",
