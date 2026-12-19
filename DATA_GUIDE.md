@@ -2,24 +2,23 @@
 
 ## Scope
 
-The supplement contains 12 planning records and 11 robot localization logs for six planners in two environments. Videos cover the five planners reported in the manuscript.
+The supplement covers the five planners reported in the manuscript across two environments: 10 planning records and 9 robot localization logs.
 
 Display names follow the manuscript:
 
 | Source method key | Manuscript name |
 | --- | --- |
 | `rrt_star` | RRT* |
-| `need_n_rrt_star` | N-RRT* |
 | `nirrt_pointnet2_bfs` | NIRRT* |
 | `ipn_rrt_star` | IPN-RRT* |
 | `ours_absolute_lff_5stage` | ProG-RRT* |
 | `prog_rrt_lazy` | ProG-RRT*-Lazy |
 
-NIRRT* uses PointNet++ with the original Neural Connect breadth-first search. N-RRT* is the project's NEED-driven reproduction. Source method keys remain in the data for traceability; display-name changes do not alter measurements.
+NIRRT* uses PointNet++ with the original Neural Connect breadth-first search. Source method keys remain in the data for traceability; display-name changes do not alter measurements.
 
 ## Main planning measurements
 
-`data/planning_comparison.csv` contains all 12 records. Web and README tables round to four decimal places; the CSV preserves source precision.
+`data/planning_comparison.csv` contains all 10 records. Web and README tables round to four decimal places; the CSV preserves source precision.
 
 | Field | Definition | Source planning field |
 | --- | --- | --- |
@@ -54,9 +53,8 @@ The data provider confirmed the same source numbering for both scenes:
 | 3 | IPN-RRT* |
 | 4 | ProG-RRT* |
 | 5 | ProG-RRT*-Lazy |
-| 6 | N-RRT* |
 
-Slots 1–5 have a main clip for each scene. Scene 1 also includes a shorter edit for ProG-RRT*-Lazy. Slot 6 is retained in the measurements only. Video duration does not represent complete navigation time.
+Slots 1–5 have a main clip for each scene. Scene 1 also includes a shorter edit for ProG-RRT*-Lazy. Video duration does not represent complete navigation time.
 
 The 11 playback copies use 1,280-pixel width, 30 fps, and H.264 encoding without further temporal cropping or speed changes. `data/video_manifest.json` lists source and playback byte counts, durations, SHA-256 hashes, and source-file availability. The original high-bitrate files remain in the local research archive; two source files are also published as release attachments.
 
@@ -64,7 +62,7 @@ The 11 playback copies use 1,280-pixel width, 30 fps, and H.264 encoding without
 
 Scene 1 lacks the NIRRT* localization trajectory and corresponding robot metrics. Its planning record and video remain available. The trajectory panel therefore shows only its planned path. A missing log is not counted as a planning failure.
 
-Localization trajectories are estimates in the robot's map frame, not external ground truth. The 11 recovered logs record estimated positions entering the 0.20 m goal tolerance. They do not establish 12/12 verified physical arrivals or a collision-free execution rate.
+Localization trajectories are estimates in the robot's map frame, not external ground truth. The 9 published logs record estimated positions entering the 0.20 m goal tolerance. They do not establish verified physical arrival in all 10 runs or a collision-free execution rate.
 
 The original audit found differences of one or two samples between some robot JSON summaries and CSV trajectories. Arrival times, path lengths, goal errors, and maximum cross-track errors recompute within the archived tolerance; small mean cross-track differences remain. Localization CSVs are retained unchanged. The three main planning measurements do not depend on these tracking summaries.
 

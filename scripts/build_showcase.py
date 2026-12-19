@@ -18,9 +18,9 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 TITLE = "Progressive Point-Cloud Guidance with Lazy Validation for Sampling-Based Path Planning"
 REPO = "https://github.com/FishSafe1896/ProG-RRT"
-METHODS = ["RRT*", "N-RRT*", "NIRRT*", "IPN-RRT*", "ProG-RRT*", "ProG-RRT*-Lazy"]
-SLUGS = ["rrt-star", "n-rrt-star", "nirrt-star", "ipn-rrt-star", "prog-rrt-star", "prog-rrt-star-lazy"]
-COLORS = ["#777F86", "#89929B", "#54839B", "#678A79", "#BF827F", "#994F50"]
+METHODS = ["RRT*", "NIRRT*", "IPN-RRT*", "ProG-RRT*", "ProG-RRT*-Lazy"]
+SLUGS = ["rrt-star", "nirrt-star", "ipn-rrt-star", "prog-rrt-star", "prog-rrt-star-lazy"]
+COLORS = ["#777F86", "#54839B", "#678A79", "#BF827F", "#994F50"]
 FIELDS = [("planned_length_m", "Planned path length (m)", 4),
           ("planning_time_s", "Planning time (s)", 4), ("iterations", "Planning iterations", 0)]
 
@@ -40,6 +40,7 @@ def xy(path):
 
 
 def export(fig, name, audit_dir):
+    fig.canvas.draw()
     if audit_dir:
         sys.path.insert(0, str(audit_dir))
         from audit_panel_alignment import require_matplotlib_panel_alignment
@@ -54,11 +55,11 @@ def export(fig, name, audit_dir):
 
 def plot_scene(scene, rows, audit_dir):
     # All panels share the same spatial extent and preserve the map aspect ratio.
-    fig, axes = plt.subplots(2, 3, figsize=(10.8, 6.6))
-    fig.subplots_adjust(left=.07, right=.985, bottom=.09, top=.91, wspace=.36, hspace=.30)
     image = np.asarray(Image.open(ROOT / "data/maps" / f"scene{scene}.pgm"))
     paths = [xy(ROOT / r["evidence_directory"] / "planned_path.csv") for r in rows]
     low, high = np.concatenate(paths).min(axis=0) - .45, np.concatenate(paths).max(axis=0) + .45
+    fig, axes = plt.subplots(1, len(rows), sharey=True, figsize=(13.0, 2.97 if scene == 1 else 2.62))
+    fig.subplots_adjust(left=.052, right=.986, bottom=.21, top=.72, wspace=.10)
     for ax, row, planned in zip(axes.flat, rows, paths):
         ax.imshow(image, cmap="gray", vmin=0, vmax=255, origin="upper", interpolation="nearest", extent=[-10, 9.2, -10, 9.2])
         trajectory = ROOT / row["evidence_directory"] / "recorded_trajectory.csv"
@@ -66,13 +67,14 @@ def plot_scene(scene, rows, audit_dir):
             recorded = xy(trajectory)
             ax.plot(recorded[:, 0], recorded[:, 1], lw=1.3, color="#C58C55", label="Recorded localization", zorder=3)
         else:
-            ax.text(.03, .03, "Robot trajectory log unavailable", transform=ax.transAxes, color="#994F50", fontsize=8)
+            ax.text(.03, .03, "No localization log", transform=ax.transAxes, color="#994F50", fontsize=8)
         ax.plot(planned[:, 0], planned[:, 1], color="#4E8CB8", lw=1.3, label="Planned path", zorder=4)
         ax.scatter(*planned[0], s=18, color="#548A72", label="Start", zorder=5)
         ax.scatter(*planned[-1], s=50, marker="*", color="#A85959", label="Goal", zorder=5)
         ax.set_xlim(low[0], high[0]); ax.set_ylim(low[1], high[1]); ax.set_aspect("equal")
         ax.set_title(row["method"], fontsize=10, pad=7)
-        ax.set_xlabel("Map x (m)"); ax.set_ylabel("Map y (m)")
+        ax.set_xlabel("Map x (m)")
+    axes[0].set_ylabel("Map y (m)")
     handles, labels = axes.flat[0].get_legend_handles_labels()
     fig.legend(handles, labels, loc="upper center", bbox_to_anchor=(.5, .998), ncol=4, frameon=False)
     export(fig, f"scene{scene}-trajectories", audit_dir)
@@ -152,7 +154,7 @@ def main():
     readme = (ROOT / "scripts/readme_template.md").read_text(encoding="utf-8").replace("@@TITLE@@", TITLE)
     for scene in (1, 2):
         group = [r for r in rows if r["scene"] == f"Scene {scene}"]
-        assert len(group) == 6 and [r["method"] for r in group] == METHODS
+        assert [r["method"] for r in group] == METHODS
         plot_scene(scene, group, args.audit_dir)
         page = page.replace(f"@@TABLE{scene}@@", table(group)).replace(f"@@VIDEOS{scene}@@", video_cards(scene, videos))
         readme = readme.replace(f"@@TABLE{scene}@@", table(group, markdown=True))
@@ -164,7 +166,7 @@ def main():
             if path.is_file():
                 files.append(dict(file=path.relative_to(ROOT).as_posix(), sha256=sha(path), bytes=path.stat().st_size))
     save_json(ROOT / "checksums.json", files)
-    print("Rebuilt English supplement: 12 planning records, 11 trajectory logs, 10 main clips, and 1 additional edit.")
+    print("Rebuilt English supplement: 10 planning records, 9 trajectory logs, 10 main clips, and 1 additional edit.")
 
 
 if __name__ == "__main__":

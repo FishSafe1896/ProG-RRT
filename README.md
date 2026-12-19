@@ -6,14 +6,14 @@ Supplementary materials for ProG-RRT* and ProG-RRT*-Lazy: robot demonstrations, 
 
 - [Project page and videos](https://fishsafe1896.github.io/ProG-RRT/): five robot demonstrations per scene.
 - [Video files](docs/videos/): 10 main demonstrations and one additional short edit.
-- [Planning measurements](data/planning_comparison.csv): full-precision values for all 12 runs.
+- [Planning measurements](data/planning_comparison.csv): full-precision values for all 10 runs.
 - [Data definitions and reproduction](DATA_GUIDE.md).
 
 ## Method
 
 The Progressive Guidance Network (ProGNet) predicts guidance probabilities and five start-to-goal stages from free-space point clouds. ProG-RRT* adapts stage sampling to tree progress before the first solution, then combines cached guidance with informed sampling. ProG-RRT*-Lazy adds stage anchors and deferred graph-edge validation. Both variants use one ProGNet forward pass per planning query; geometric collision checking determines path feasibility.
 
-The videos cover RRT*, NIRRT*, IPN-RRT*, ProG-RRT*, and ProG-RRT*-Lazy. The tables also include N-RRT*.
+The five planners are RRT*, NIRRT*, IPN-RRT*, ProG-RRT*, and ProG-RRT*-Lazy.
 
 ## Planning results for the robot demonstrations
 
@@ -24,7 +24,6 @@ Lower is better for all three metrics. Tables round to four decimal places; the 
 | Method | Planned length (m) ↓ | Planning time (s) ↓ | Iterations ↓ |
 | --- | ---: | ---: | ---: |
 | RRT* | 2.8503 | 2.9719 | 2244 |
-| N-RRT* | 2.8429 | 5.1966 | 3049 |
 | NIRRT* | 2.8512 | 4.4772 | 762 |
 | IPN-RRT* | 2.8401 | 2.1941 | 915 |
 | ProG-RRT* | 2.8553 | 1.8637 | 484 |
@@ -32,14 +31,13 @@ Lower is better for all three metrics. Tables round to four decimal places; the 
 
 ![Scene 1: planned paths and recorded localization](docs/images/scene1-trajectories.png)
 
-[Watch all six methods in Scene 1](https://fishsafe1896.github.io/ProG-RRT/#scene1)
+[Watch all five methods in Scene 1](https://fishsafe1896.github.io/ProG-RRT/#scene1)
 
 ### Scene 2
 
 | Method | Planned length (m) ↓ | Planning time (s) ↓ | Iterations ↓ |
 | --- | ---: | ---: | ---: |
 | RRT* | 3.3437 | 6.7726 | 3860 |
-| N-RRT* | 3.3468 | 15.0233 | 7016 |
 | NIRRT* | 3.3381 | 4.1399 | 523 |
 | IPN-RRT* | 3.3738 | 16.4884 | 5247 |
 | ProG-RRT* | 3.3476 | 7.2445 | 2564 |
@@ -47,13 +45,13 @@ Lower is better for all three metrics. Tables round to four decimal places; the 
 
 ![Scene 2: planned paths and recorded localization](docs/images/scene2-trajectories.png)
 
-[Watch all six methods in Scene 2](https://fishsafe1896.github.io/ProG-RRT/#scene2)
+[Watch all five methods in Scene 2](https://fishsafe1896.github.io/ProG-RRT/#scene2)
 
 ## Measurement definitions
 
 `planned_length_m` is the exported planned polyline length in metres. `planning_time_s` is offline planning-call time in seconds, excluding model loading, A* reference computation, plotting, and transfer. `iterations` is the actual planning iteration count. Planning stops at the internal threshold of 1.03 times the grid-A* reference cost or the 10,000-iteration limit.
 
-Models and planning run on a Windows host; the robot follows exported paths with a shared tracking controller. Planning time, navigation time, and edited-video duration are distinct. The archive contains 12 planning records and 11 robot trajectory logs. The Scene 1 NIRRT* trajectory log is missing; this is not counted as an algorithm failure. These individual deployments do not constitute a repeated-trial statistical comparison.
+Models and planning run on a Windows host; the robot follows exported paths with a shared tracking controller. Planning time, navigation time, and edited-video duration are distinct. The archive contains 10 planning records and 9 robot trajectory logs. The Scene 1 NIRRT* trajectory log is missing; this is not counted as an algorithm failure. These individual deployments do not constitute a repeated-trial statistical comparison.
 
 ## Repository contents
 
