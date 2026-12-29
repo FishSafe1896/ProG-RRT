@@ -2,8 +2,6 @@
 
 Supplementary materials for ProG-RRT* and ProG-RRT*-Lazy: robot demonstrations, planned paths, recorded localization trajectories, and traceable planning measurements in two physical environments.
 
-**Yuan Huang · Rongwei Chen**
-
 - [Project page and videos](https://fishsafe1896.github.io/ProG-RRT/): five robot demonstrations per scene.
 - [Video files](docs/videos/): 10 main demonstrations and one additional short edit.
 - [Planning measurements](data/planning_comparison.csv): full-precision values for all 10 runs.
